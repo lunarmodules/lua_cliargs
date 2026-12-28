@@ -31,6 +31,7 @@ describe("utils::disect_argument", function()
   assert_disect('--', { '--', nil, nil, false })
 
   -- -- values
+  assert_disect('-', { nil, nil, '-', false })
   assert_disect('value', { nil, nil, 'value', false })
   assert_disect('/path/to/something', { nil, nil, '/path/to/something', false })
   assert_disect('oops-look-at--me', { nil, nil, 'oops-look-at--me', false })

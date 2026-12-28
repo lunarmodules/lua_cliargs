@@ -1,4 +1,8 @@
 local function disect_argument(str)
+  if str == '-' then
+    return nil, nil, str, false
+  end
+
   local _, symbol, key, value
   local negated = false
 
