@@ -249,6 +249,12 @@ describe("cliargs::core", function()
   end)
 
 
+  it('preserves boolean values already parsed by inifile', function()
+    local config = cli:read_defaults('spec/fixtures/config.ini', 'ini', 'flags', false)
+
+    assert.same({ verbose = true, quiet = false }, config)
+  end)
+
   describe('#read_defaults_from_ini_file_group_with_cast', function()
     local args, err
 
@@ -258,11 +264,7 @@ describe("cliargs::core", function()
 
       local config
 
-        -- failing test case for #64 below
-        -- config, err = cli:read_defaults('spec/fixtures/config.ini', 'ini', 'database', false)
-
-        -- intermediate: prevent failure with Travis CI
-        config, err = cli:read_defaults('spec/fixtures/config.ini', 'ini', 'database', true)
+        config, err = cli:read_defaults('spec/fixtures/config.ini', 'ini', 'database', false)
 
         assert.equal(err, nil)
         assert.same(config, {

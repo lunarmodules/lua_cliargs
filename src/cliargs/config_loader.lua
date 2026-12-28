@@ -96,7 +96,7 @@ return {
 
     if not no_cast then
       for k, src_value in pairs(config[group]) do
-        local v = trim(src_value)
+        local v = type(src_value) == 'string' and trim(src_value) or src_value
 
         if v == 'true' then
           v = true
