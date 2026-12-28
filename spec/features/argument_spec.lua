@@ -50,6 +50,17 @@ describe("cliargs - arguments", function()
       assert.equal(args.PATH, '/some/where')
     end)
 
+    it('accepts a lone dash as an argument without ending option parsing', function()
+      cli:argument('INPUT', 'path to the input file')
+      cli:flag('-v, --verbose', 'verbose output')
+
+      local args, err = helpers.parse(cli, '- -v')
+
+      assert.is_nil(err)
+      assert.equal('-', args.INPUT)
+      assert.is_true(args.verbose)
+    end)
+
     it('works with multiple arguments', function()
       cli:argument('INPUT', 'path to the input file')
       cli:argument('OUTPUT', 'path to the output file')
